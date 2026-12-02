@@ -1,0 +1,26 @@
+// Database security rules. Paste into Firebase: Firestore Database > Rules.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Visitors with a confirmed email can create a request in their own name.
+    // Nobody can read or change requests from the website.
+    // You read them in the Firebase console.
+    match /adoptionRequests/{requestId} {
+      allow create: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && requestId == request.auth.uid + '_' + request.resource.data.pet
+        && request.resource.data.keys().hasOnly(
+             ['userId', 'email', 'name', 'pet', 'phone', 'message', 'createdAt'])
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 20
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.createdAt == request.time;
+    }
+  }
+}

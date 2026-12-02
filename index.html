@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ninetails Home</title>
+  <meta name="description" content="Meet pets looking for a family and ask to adopt.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path fill='%2354803a' d='M24 40C10 31 6 24 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 7-4 14-18 23Z'/></svg>">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Icons used more than once -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+    <symbol id="icon-paw" viewBox="0 0 48 48">
+      <ellipse cx="10" cy="22" rx="5" ry="7"/>
+      <ellipse cx="19" cy="11" rx="5" ry="7"/>
+      <ellipse cx="31" cy="11" rx="5" ry="7"/>
+      <ellipse cx="38" cy="22" rx="5" ry="7"/>
+      <path d="M24 23c-7 0-14 9-12 15 2 5 8 1 12 1s10 4 12-1c2-6-5-15-12-15Z"/>
+    </symbol>
+  </svg>
+
+
+  <!-- ========== Top section ========== -->
+  <div class="hero" id="top">
+    <img class="hero-image" src="photos/hero.jpg"
+         alt="A golden puppy resting its paws on a cushion in a sunny room">
+
+    <header class="topbar">
+      <a class="logo" href="#top">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="3"
+                d="M24 40C10 31 6 24 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 7-4 14-18 23Z"/>
+          <use href="#icon-paw" x="14" y="11" width="20" height="20" class="logo-paw"/>
+        </svg>
+        <span>Ninetails<em>Home</em></span>
+      </a>
+
+      <nav class="menu" aria-label="Main">
+        <a href="#top">Home</a>
+        <a href="#pets">Adopt</a>
+        <a href="#how">How It Works</a>
+        <a href="#stories" data-sample>Success Stories</a>
+        <a href="#about">About</a>
+        <a href="#support">Care &amp; Support</a>
+
+        <span id="greeting" hidden></span>
+        <button id="login-button">Log in</button>
+        <button id="signup-button" class="solid">Sign up</button>
+        <button id="logout-button" hidden>Log out</button>
+        <button id="donate-button" class="donate">Donate ♡</button>
+      </nav>
+    </header>
+
+    <div class="intro">
+      <h1>Find a friend.<br>Change a life.</h1>
+      <div class="intro-heart" aria-hidden="true">♡</div>
+      <p class="intro-text">Adopt. Love. Belong. Together.<br>Because every pet deserves a home.</p>
+      <a class="adopt-link" href="#pets">
+        ADOPT TODAY
+        <svg aria-hidden="true"><use href="#icon-paw"/></svg>
+      </a>
+      <p class="intro-note">♡&ensp;A little love goes a long way</p>
+    </div>
+
+    <ul class="highlights">
+      <li>
+        <svg class="highlight-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 22c-8-5-10-9-10-12a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 12Z"/>
+          <path d="M6 22v10l10 11h5V33l-8-7M42 22v10L32 43h-5V33l8-7"/>
+        </svg>
+        <h3>Caring Support</h3>
+        <p>We're with you every step of the way</p>
+      </li>
+      <li>
+        <svg class="highlight-icon" aria-hidden="true"><use href="#icon-paw"/></svg>
+        <h3>Healthy &amp; Safe</h3>
+        <p>Every pet is cared for</p>
+      </li>
+      <li>
+        <svg class="highlight-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M6 22 24 7l18 15M10 20v22h28V20"/>
+          <path d="M24 36c-6-4-8-7-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-2 6-8 10Z"/>
+        </svg>
+        <h3>Perfect Match</h3>
+        <p>Find the one who fits your life</p>
+      </li>
+    </ul>
+
+    <p id="notice" role="status" hidden></p>
+
+    <p id="donate-message" role="status" hidden>
+      Donations aren't open yet.
+    </p>
+  </div>
+
+
+  <!-- ========== Page content ========== -->
+  <div class="container">
+    <main>
+      <section id="pets">
+        <div class="section-header">
+          <div>
+            <h2>Suggested for you</h2>
+            <p class="muted" data-sample>Sample pets for this preview</p>
+          </div>
+          <div class="filters" id="filters" role="group" aria-label="Filter by animal">
+            <button data-filter="All" aria-pressed="true">All</button>
+            <button data-filter="Dog" aria-pressed="false">Dogs</button>
+            <button data-filter="Cat" aria-pressed="false">Cats</button>
+            <button data-filter="Rabbit" aria-pressed="false">Rabbits</button>
+          </div>
+        </div>
+
+        <!-- Pet cards are added here by script.js -->
+        <div class="pet-grid" id="pet-grid"></div>
+      </section>
+
+      <section id="how">
+        <h2>How adopting works</h2>
+        <ol class="steps">
+          <li>Create an account<p>Sign up with your email.</p></li>
+          <li>Choose a pet<p>Read about their age, health and temperament.</p></li>
+          <li>Meet and adopt<p>Send a request and arrange a visit with the shelter.</p></li>
+        </ol>
+      </section>
+
+      <section id="stories" data-sample>
+        <h2>Success Stories</h2>
+        <p class="muted">These are example stories to show the layout. They are not real adoptions.</p>
+
+        <!-- Replace these with real stories, with the family's permission. -->
+        <div class="card-row">
+          <article class="info-card">
+            <span class="label">Example story</span>
+            <h3>Rocky finds a walking partner</h3>
+            <p>Rocky, a shy Indie dog, took a few weeks to settle in. Short daily walks built his trust, and now he waits at the door with his leash every morning.</p>
+          </article>
+          <article class="info-card">
+            <span class="label">Example story</span>
+            <h3>Billi claims the window seat</h3>
+            <p>Billi hid under the bed on her first day. Her new family gave her time and a quiet corner. Today her favourite spot is the sunny window beside the study table.</p>
+          </article>
+          <article class="info-card">
+            <span class="label">Example story</span>
+            <h3>Snowy joins the family</h3>
+            <p>Snowy the rabbit moved into a home with two older children. They learned to sit still and offer greens, and she now hops over to greet them.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2>About Ninetails Home</h2>
+        <p class="about-text">Ninetails Home helps pets who need a family meet people ready to care for them. Each profile shows a pet's age, size, health and nature, so you can choose a companion who suits your home and daily routine.</p>
+
+        <div class="card-row">
+          <article class="info-card">
+            <h3>Our aim</h3>
+            <p>A safe and loving home for every pet, and an adoption that lasts.</p>
+          </article>
+          <article class="info-card">
+            <h3>Before you adopt</h3>
+            <p>Think about your time, space and budget. A pet may be with you for many years.</p>
+          </article>
+          <article class="info-card">
+            <h3>After you adopt</h3>
+            <p>Give your pet time to settle, keep up with vaccinations and visit a vet for check-ups.</p>
+          </article>
+        </div>
+      </section>
+    <section id="support">
+        <h2>Care &amp; Support</h2>
+        <p class="about-text">Bringing a pet home is the start. Here are the basics, and how to reach us if you need help.</p>
+
+        <div class="card-row">
+          <article class="info-card">
+            <h3>Food and water</h3>
+            <p>Keep fresh water available. Ask a vet what to feed for your pet's age and type, and change food gradually.</p>
+          </article>
+          <article class="info-card">
+            <h3>Health</h3>
+            <p>Follow the vaccination schedule your vet gives you. If your pet stops eating or seems unwell, contact a vet promptly.</p>
+          </article>
+          <article class="info-card">
+            <h3>Settling in</h3>
+            <p>Give your pet a quiet space of their own, keep a steady routine and be patient in the first few weeks.</p>
+          </article>
+        </div>
+
+        <!-- Contact details come from config.js -->
+        <div class="info-card contact">
+          <h3>Contact us</h3>
+          <dl>
+            <dt>Email</dt>    <dd data-contact="email">[your email address]</dd>
+            <dt>Phone</dt>    <dd data-contact="phone">[your phone number]</dd>
+            <dt>Address</dt>  <dd data-contact="address">[your shelter or office address]</dd>
+            <dt>Hours</dt>    <dd data-contact="hours">[days and times you are available]</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section id="privacy">
+        <h2>Privacy</h2>
+        <p class="about-text">If you create an account, we store your name and email. If you ask to adopt, we also store your phone number, message and the pet you chose, so we can contact you. Accounts and requests are held by Google Firebase. To have your details deleted, contact us.</p>
+      </section>
+    </main>
+  </div>
+
+  </div>
+
+  <!-- ========== Footer ========== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <div class="footer-about">
+        <svg class="footer-logo" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="3"
+                d="M24 40C10 31 6 24 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 7-4 14-18 23Z"/>
+          <use href="#icon-paw" x="14" y="11" width="20" height="20" fill="#a9d68a"/>
+        </svg>
+        <div>
+          <p class="footer-brand">Ninetails<em>Home</em></p>
+          <p>Helping pets find a family and a safe home.</p>
+        </div>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <h3>Explore</h3>
+        <a href="#pets">Adopt a pet</a>
+        <a href="#how">How it works</a>
+        <a href="#stories" data-sample>Success stories</a>
+        <a href="#about">About</a>
+        <a href="#support">Care &amp; support</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+
+      <div class="footer-contact">
+        <h3>Contact</h3>
+        <p data-contact="email">ninetailsfoundation@gmail.com</p>
+        <p data-contact="phone">+91 9999000099</p>
+        <p data-contact="address">Pari chowk ,Greater Noida ,U.P 203210</p>
+        <p data-contact="hours">9:00 a.m to 4:00 p.m</p>
+        <p id="footer-contact-empty" hidden>Contact details coming soon.</p>
+      </div>
+
+    </div>
+
+    <p class="footer-bottom">
+      &copy; <span id="year">2026</span> Ninetails Home.
+      
+    </p>
+  </footer>
+
+
+  <!-- ========== Log in / Sign up popup ========== -->
+  <dialog id="auth-dialog" aria-labelledby="auth-title">
+    <form class="dialog-body" id="auth-form">
+      <h3 id="auth-title"></h3>
+      <p class="muted" data-preview>Preview only: nothing is sent or saved, and no account is created. Don't enter a real password.</p>
+
+      <label id="name-field">
+        Your name
+        <input id="name-input" maxlength="100" autocomplete="name">
+      </label>
+      <label>
+        Email
+        <input id="email-input" type="email" required autocomplete="email">
+      </label>
+      <label>
+        Password
+        <input id="password-input" type="password" required>
+      </label>
+
+      <p id="auth-message" role="status"></p>
+      <button class="solid" id="auth-submit"></button>
+      <button type="button" class="text-button" id="forgot-button">Forgot password?</button>
+      <button type="button" class="text-button" id="auth-switch"></button>
+      <button type="button" data-close>Close</button>
+    </form>
+  </dialog>
+
+
+  <!-- ========== Pet details popup (filled by script.js) ========== -->
+  <dialog id="pet-dialog" aria-labelledby="pet-name">
+    <div class="dialog-body" id="pet-details"></div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="accounts.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
